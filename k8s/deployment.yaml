@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-service-two
+  namespace: default
+  labels:
+    app: demo-service-two
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo-service-two
+  template:
+    metadata:
+      labels:
+        app: demo-service-two
+    spec:
+      containers:
+        - name: demo-service-two
+          image: sshjavi/demo-service-two:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10

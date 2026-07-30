@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: demo-service-two
+  description: Microservicio Node.js creado con Backstage.
+  annotations:
+    github.com/project-slug: jmartinez-devops-labs/monorepo-demo2
+    backstage.io/kubernetes-id: demo-service-two
+spec:
+  type: service
+  lifecycle: production
+  owner: user:default/guest
